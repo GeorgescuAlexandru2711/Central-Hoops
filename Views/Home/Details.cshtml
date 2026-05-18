@@ -1,0 +1,22 @@
+@model NBA_News.Models.NewsArticle
+
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="container mt-5">
+    <a asp-action="Index" class="btn mb-4 fw-bold text-white" style="background-color: #1d428a;">⬅ Back to News</a>
+
+    <div class="card card-dark shadow-lg">
+        <img src="@Model.ImageUrl" class="card-img-top" alt="Article Image" style="max-height: 500px; object-fit: cover;">
+        <div class="card-body p-5">
+            <span class="badge mb-3" style="background-color: #c8102e; font-size: 1rem;">@Model.Team</span>
+            <h1 class="fw-bold mb-4 text-white">@Model.Title</h1>
+            
+            <p class="lead" style="line-height: 1.8; color: #dddddd;">
+                @Model.Summary 
+                This is where the full text of the article would go. Imagine paragraphs of detailed analysis about the game, the stats, and the quotes from the players and coaches after the match.
+            </p>
+        </div>
+    </div>
+</div>

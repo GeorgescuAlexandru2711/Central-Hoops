@@ -1,0 +1,63 @@
+@model List<NBA_News.Models.TeamStanding>
+
+@{
+    ViewData["Title"] = "Standings";
+    var eastTeams = Model.Where(t => t.Conference == "East").OrderBy(t => t.Rank).ToList();
+    var westTeams = Model.Where(t => t.Conference == "West").OrderBy(t => t.Rank).ToList();
+}
+
+<div class="container mt-5">
+    <h2 class="mb-5 fw-bold text-center text-white">📊 <span style="color: #1d428a;">NBA</span> <span style="color: #c8102e;">Standings</span></h2>
+
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <h4 class="mb-3" style="color: #1d428a;">Eastern Conference</h4>
+            <table class="table table-dark table-hover table-bordered border-secondary shadow">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Team</th>
+                        <th>W</th>
+                        <th>L</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var team in eastTeams)
+                    {
+                        <tr>
+                            <td>@team.Rank</td>
+                            <td class="fw-bold text-white">@team.TeamName</td>
+                            <td class="text-success fw-bold">@team.Wins</td>
+                            <td class="text-danger fw-bold">@team.Losses</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <h4 class="mb-3" style="color: #c8102e;">Western Conference</h4>
+            <table class="table table-dark table-hover table-bordered border-secondary shadow">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Team</th>
+                        <th>W</th>
+                        <th>L</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var team in westTeams)
+                    {
+                        <tr>
+                            <td>@team.Rank</td>
+                            <td class="fw-bold text-white">@team.TeamName</td>
+                            <td class="text-success fw-bold">@team.Wins</td>
+                            <td class="text-danger fw-bold">@team.Losses</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

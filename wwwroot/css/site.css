@@ -1,0 +1,31 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  background-color: #050505;
+  color: #ffffff;
+  margin-bottom: 60px;
+}
+
+.card-dark {
+  background-color: #121212;
+  border: 1px solid #1d428a;
+}
+
+.table-dark-custom {
+  background-color: #121212;
+  color: #ffffff;
+  border-color: #333333;
+}

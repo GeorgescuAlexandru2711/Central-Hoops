@@ -1,0 +1,31 @@
+@model NBA_News.Models.NewsArticle
+
+@{
+    ViewData["Title"] = "Add New Article";
+}
+
+<div class="container mt-5" style="max-width: 600px;">
+    <h2 class="mb-4 fw-bold text-white">📝 Add a New <span style="color: #1d428a;">NBA</span> Article</h2>
+
+    <div class="card card-dark shadow-sm p-4">
+        <form asp-action="Create" method="post">
+            <div class="mb-3">
+                <label class="form-label fw-bold text-white">Article Title</label>
+                <input asp-for="Title" class="form-control bg-dark text-white border-secondary" required />
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-bold text-white">Team</label>
+                <input asp-for="Team" class="form-control bg-dark text-white border-secondary" required />
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-bold text-white">Summary</label>
+                <textarea asp-for="Summary" class="form-control bg-dark text-white border-secondary" rows="4" required></textarea>
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-bold text-white">Image Link</label>
+                <input asp-for="ImageUrl" class="form-control bg-dark text-white border-secondary" />
+            </div>
+            <button type="submit" class="btn w-100 fw-bold text-white" style="background-color: #c8102e; border: none;">Publish News</button>
+        </form>
+    </div>
+</div>
