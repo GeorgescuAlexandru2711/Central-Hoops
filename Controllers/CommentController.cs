@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using NBA_News.Models;
@@ -5,6 +6,7 @@ using NBA_News.Services;
 
 namespace NBA_News.Controllers
 {
+    [Authorize]
     public class CommentController : Controller
     {
         private readonly ICommentService _commentService;
@@ -17,6 +19,7 @@ namespace NBA_News.Controllers
         }
 
         // GET: Comment
+        [AllowAnonymous]
         public IActionResult Index()
         {
             return View(_commentService.GetAllComments());
@@ -44,6 +47,7 @@ namespace NBA_News.Controllers
         }
 
         // GET: Comment/Edit/5
+        [Authorize(Roles = "Admin")]
         public IActionResult Edit(int id)
         {
             var comment = _commentService.GetCommentById(id);
@@ -58,6 +62,7 @@ namespace NBA_News.Controllers
         // POST: Comment/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin")]
         public IActionResult Edit(int id, [Bind("CommentId,Content,Date,PostId")] Comment comment)
         {
             if (id != comment.CommentId)
@@ -77,6 +82,7 @@ namespace NBA_News.Controllers
         // POST: Comment/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin")]
         public IActionResult DeleteConfirmed(int id)
         {
             _commentService.DeleteComment(id);

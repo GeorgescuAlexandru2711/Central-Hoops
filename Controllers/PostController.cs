@@ -1,9 +1,11 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using NBA_News.Models;
 using NBA_News.Services;
 
 namespace NBA_News.Controllers
 {
+    [Authorize(Roles = "Admin")]
     public class PostController : Controller
     {
         private readonly IPostService _postService;
@@ -15,6 +17,7 @@ namespace NBA_News.Controllers
         }
 
         // 1. AFISARE SI CAUTARE (Functionalitate non-CRUD cerută: Search)
+        [AllowAnonymous]
         public IActionResult Index(string searchString)
         {
             var posts = _postService.SearchByTitle(searchString);

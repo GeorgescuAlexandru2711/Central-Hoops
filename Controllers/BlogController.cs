@@ -1,9 +1,11 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using NBA_News.Models;
 using NBA_News.Services;
 
 namespace NBA_News.Controllers
 {
+    [Authorize(Roles = "Admin")]
     public class BlogController : Controller
     {
         private readonly IBlogService _blogService;
@@ -14,6 +16,7 @@ namespace NBA_News.Controllers
         }
 
         // GET: Blog
+        [AllowAnonymous]
         public IActionResult Index()
         {
             return View(_blogService.GetAllBlogs());

@@ -1,9 +1,11 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using NBA_News.Models;
 using NBA_News.Services;
 
 namespace NBA_News.Controllers
 {
+    [Authorize(Roles = "Admin")]
     public class PlayerController : Controller
     {
         private readonly IPlayerService _playerService;
@@ -14,6 +16,7 @@ namespace NBA_News.Controllers
         }
 
         // Listare Jucători
+        [AllowAnonymous]
         public IActionResult Index()
         {
             var players = _playerService.GetRankedPlayers();
