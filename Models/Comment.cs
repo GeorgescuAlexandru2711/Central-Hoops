@@ -13,6 +13,11 @@ namespace NBA_News.Models // <-- Modificat și aici
 
         public int PostId { get; set; }
 
+        public string? UserId { get; set; }
+
+        [ForeignKey("UserId")]
+        public virtual Microsoft.AspNetCore.Identity.IdentityUser? User { get; set; }
+
         [ForeignKey("PostId")]
         public virtual Post? Post { get; set; }
     }

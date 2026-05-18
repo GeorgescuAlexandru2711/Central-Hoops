@@ -14,12 +14,12 @@ namespace NBA_News.Repository
 
         public IEnumerable<Comment> GetAll()
         {
-            return _context.Comments.Include(c => c.Post).ToList();
+            return _context.Comments.Include(c => c.Post).Include(c => c.User).ToList();
         }
 
         public Comment? GetById(int id)
         {
-            return _context.Comments.Include(c => c.Post).FirstOrDefault(c => c.CommentId == id);
+            return _context.Comments.Include(c => c.Post).Include(c => c.User).FirstOrDefault(c => c.CommentId == id);
         }
 
         public void Create(Comment comment)

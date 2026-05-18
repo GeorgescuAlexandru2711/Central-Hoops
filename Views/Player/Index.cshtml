@@ -7,7 +7,10 @@
 <div class="container mt-5">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h1 class="text-white">Top NBA Players Ranking</h1>
-        <a asp-action="Create" class="btn btn-danger">Add New Player</a>
+        @if (User.IsInRole("Admin"))
+        {
+            <a asp-action="Create" class="btn btn-danger">Add New Player</a>
+        }
     </div>
 
     <table class="table table-dark table-hover mt-3" style="border-radius: 10px; overflow: hidden;">
@@ -17,7 +20,10 @@
                 <th scope="col">Name</th>
                 <th scope="col">Team</th>
                 <th scope="col">PPG (Points)</th>
-                <th scope="col">Actions</th>
+                @if (User.IsInRole("Admin"))
+                {
+                    <th scope="col">Actions</th>
+                }
             </tr>
         </thead>
         <tbody>
@@ -27,12 +33,15 @@
                     <td>@item.Name</td>
                     <td>@item.Team</td>
                     <td>@item.PointsPerGame</td>
-                    <td>
-                        <a asp-action="Edit" asp-route-id="@item.PlayerId" class="btn btn-sm btn-outline-warning">Edit</a>
-                        <form asp-action="Delete" asp-route-id="@item.PlayerId" method="post" style="display:inline;">
-                            <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Sigur vrei să ștergi?')">Delete</button>
-                        </form>
-                    </td>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <td>
+                            <a asp-action="Edit" asp-route-id="@item.PlayerId" class="btn btn-sm btn-outline-warning">Edit</a>
+                            <form asp-action="Delete" asp-route-id="@item.PlayerId" method="post" style="display:inline;">
+                                <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Sigur vrei să ștergi?')">Delete</button>
+                            </form>
+                        </td>
+                    }
                 </tr>
             }
         </tbody>
